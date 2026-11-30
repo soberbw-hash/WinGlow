@@ -22,11 +22,13 @@ fn defaults() -> Vec<Entry> {
             value: None,
         });
     }
-    for name in ["29", "77"] {
-        entries.push(Entry {
-            slot: registry::slot(Scope::IconOverrides, name),
-            value: None,
-        });
+    for scope in [Scope::IconOverrides, Scope::MachineIconOverrides] {
+        for name in ["29", "77"] {
+            entries.push(Entry {
+                slot: registry::slot(scope.clone(), name),
+                value: None,
+            });
+        }
     }
     for name in crate::visual::CONFIG_NAMES {
         entries.push(Entry {
@@ -69,7 +71,7 @@ pub(crate) fn plan() -> Result<Vec<Entry>> {
     // Keep readable/custom larger sizes; never change display scaling.
     entries.extend(crate::ui_fonts::windows_default_plan()?);
     entries.extend(defaults());
-    Ok(font_engine::unique_entries(entries))
+    crate::shell_overlay::protect_restore(font_engine::unique_entries(entries))
 }
 pub(crate) fn core() -> Result<ActionResult> {
     shell_engine::ensure_ready()?;

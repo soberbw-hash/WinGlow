@@ -2,10 +2,11 @@ use crate::{
     font_engine, menu,
     models::{ActionResult, ShellState, ToggleState},
     registry::{self, Entry, Scope, Slot, WindowsRegistry},
+    shell_overlay,
     transaction::{self, ValueStore},
 };
 use anyhow::{Result, bail};
-use std::{collections::BTreeMap, fs};
+use std::collections::BTreeMap;
 use windows::Win32::UI::Shell::{SHCNE_ASSOCCHANGED, SHCNF_FLUSH, SHCNF_IDLIST, SHChangeNotify};
 
 pub fn notify() {
@@ -106,9 +107,7 @@ fn tweak_slot(id: &str) -> Result<Slot> {
 }
 pub fn load() -> Result<ShellState> {
     let mut tweaks = Vec::new();
-    let icon_available = icon_file()?.is_file();
-    let icon = blank_icon_path()?;
-    let legacy_icon = legacy_icon_path()?;
+    let icon_available = shell_overlay::available()?;
     for (id, label, description) in [
         (
             "shortcut-arrow",
@@ -122,10 +121,23 @@ pub fn load() -> Result<ShellState> {
         ),
     ] {
         let slot = tweak_slot(id)?;
-        let enabled = icon_available && points_to(&slot, &icon)?;
-        let legacy = registry::slot(Scope::IconOverrides, &slot.name);
-        let note = if !enabled && points_to(&legacy, &legacy_icon)? {
+        let current = WindowsRegistry.read(&slot)?;
+        let user_slot = registry::slot(Scope::IconOverrides, &slot.name);
+        let user = WindowsRegistry.read(&user_slot)?;
+        let shanghao = shell_overlay::from_shanghao(user.as_ref().or(current.as_ref()));
+        let enabled = shanghao
+            || (icon_available && user.is_none() && shell_overlay::is_current(current.as_ref())?);
+        let old = match (user.as_ref(), current.as_ref()) {
+            (Some(value), _) => shell_overlay::is_ours(&user_slot, value)?,
+            (None, Some(value)) => shell_overlay::is_ours(&slot, value)?,
+            _ => false,
+        };
+        let note = if shanghao {
+            "由上号管理，可在上号中恢复。"
+        } else if !enabled && old {
             "旧版设置需要重新开启以修复。两项改完后可一起刷新桌面。"
+        } else if user.is_some() {
+            "当前用户已有其他图标覆盖设置。"
         } else {
             description
         };
@@ -156,59 +168,7 @@ pub fn load() -> Result<ShellState> {
             .any(|d| transaction::is_pending(d)),
     })
 }
-fn legacy_icon_path() -> Result<String> {
-    Ok(format!(
-        "{},0",
-        font_engine::data_root()?
-            .join("transparent.ico")
-            .to_string_lossy()
-    ))
-}
-fn icon_file() -> Result<std::path::PathBuf> {
-    Ok(crate::explorer::windows_directory()?.join("WinGlow-TransparentOverlay.ico"))
-}
-fn blank_icon_path() -> Result<String> {
-    Ok(format!("{},0", icon_file()?.display()))
-}
-fn points_to(slot: &Slot, expected: &str) -> Result<bool> {
-    Ok(WindowsRegistry
-        .read(slot)?
-        .and_then(|value| registry::as_string(&value))
-        .is_some_and(|path| path.eq_ignore_ascii_case(expected)))
-}
-fn prepare_icon() -> Result<()> {
-    // The machine-wide registry value needs an icon that every user can read.
-    // Use separate transparent BGRA frames and AND masks for common DPI sizes.
-    let path = icon_file()?;
-    let sizes = [16u32, 24, 32, 48, 64, 96];
-    let mut ico = vec![0, 0, 1, 0, sizes.len() as u8, 0];
-    let mut frames = Vec::new();
-    for size in sizes {
-        let mask_bytes = size.div_ceil(32) * 4 * size;
-        let image_bytes = 4 * size * size;
-        let offset = 6 + sizes.len() as u32 * 16 + frames.len() as u32;
-        ico.extend([size as u8, size as u8, 0, 0, 1, 0, 32, 0]);
-        ico.extend((40 + image_bytes + mask_bytes).to_le_bytes());
-        ico.extend(offset.to_le_bytes());
-        frames.extend(40u32.to_le_bytes());
-        frames.extend(size.to_le_bytes());
-        frames.extend((size * 2).to_le_bytes());
-        frames.extend([1, 0, 32, 0]);
-        frames.extend([0; 24]);
-        frames.resize(frames.len() + image_bytes as usize, 0);
-        frames.resize(frames.len() + mask_bytes as usize, 255);
-    }
-    ico.extend(frames);
-    if !path.exists() {
-        transaction::persist_new(&path, &ico)?;
-    }
-    if fs::read(&path)? != ico {
-        bail!("透明图标资源校验失败。");
-    }
-    Ok(())
-}
 pub fn overlay_plan() -> Result<Vec<Entry>> {
-    prepare_icon()?;
     let mut entries = Vec::new();
     for name in ["29", "77"] {
         entries.extend(overlay_entries(
@@ -222,26 +182,33 @@ pub(crate) fn is_overlay_tweak(id: &str) -> bool {
     matches!(id, "shortcut-arrow" | "shield-overlay")
 }
 fn overlay_entries(slot: Slot, enabled: bool) -> Result<Vec<Entry>> {
-    let path = blank_icon_path()?;
     let legacy = registry::slot(Scope::IconOverrides, &slot.name);
+    let user = WindowsRegistry.read(&legacy)?;
+    let current = WindowsRegistry.read(&slot)?;
+    let can_enable = shell_overlay::can_enable(&slot, user.as_ref(), current.as_ref())?;
     let mut entries = Vec::new();
-    if points_to(&legacy, &legacy_icon_path()?)? {
+    if let Some(value) = user
+        && shell_overlay::is_ours(&legacy, &value)?
+    {
         entries.push(Entry {
             slot: legacy,
             value: None,
         });
     }
     if enabled {
-        entries.push(Entry {
-            slot,
-            value: Some(registry::string(&path)),
-        });
-    } else if points_to(&slot, &path)? {
-        let mut original = baseline(std::slice::from_ref(&slot))?.remove(0);
-        original.value = original.value.filter(|value| {
-            registry::as_string(value).is_none_or(|current| !current.eq_ignore_ascii_case(&path))
-        });
-        entries.push(original);
+        if !can_enable {
+            return Ok(entries);
+        }
+        shell_overlay::prepare()?;
+        let value = Some(registry::string(&shell_overlay::reference()?));
+        if current != value {
+            entries.push(Entry { slot, value });
+        }
+    } else if let Some(current) = current
+        && shell_overlay::is_ours(&slot, &current)?
+    {
+        let value = shell_overlay::previous_owner(&slot)?;
+        entries.push(Entry { slot, value });
     }
     Ok(entries)
 }
@@ -264,13 +231,10 @@ pub fn toggle(id: &str, enabled: bool) -> Result<ActionResult> {
     let slot = tweak_slot(id)?;
     if is_overlay_tweak(id) {
         ensure_ready()?;
-        if enabled {
-            prepare_icon()?;
-        }
         let entries = overlay_entries(slot, enabled)?;
         if entries.is_empty() {
             return Ok(ActionResult {
-                message: "角标设置未改变。".into(),
+                message: "角标设置未变。如面板提示由上号管理，请在上号中操作。".into(),
             });
         }
         return commit(&format!("tweak:{id}"), entries, || Ok(()));
@@ -396,7 +360,7 @@ pub fn restore(category: &str) -> Result<ActionResult> {
             message: "没有需要还原的修改。".into(),
         });
     }
-    let mut entries = baseline(&slots)?;
+    let mut entries = shell_overlay::protect_restore(baseline(&slots)?)?;
     let mut labels = entries
         .iter()
         .find(|e| e.slot.scope == Scope::DesktopView)
@@ -497,7 +461,7 @@ fn undo_snapshot(source: &std::path::Path) -> Result<()> {
     } else {
         None
     };
-    let mut entries = j.before;
+    let mut entries = shell_overlay::undo_entries(j)?;
     let stops_breeze = entries.iter().any(|e| {
         e.slot.scope == Scope::Startup
             && matches!(

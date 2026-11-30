@@ -24,6 +24,7 @@ mod preset_data;
 mod registry;
 mod repair;
 mod shell_engine;
+mod shell_overlay;
 mod taskbar;
 mod transaction;
 mod tray;

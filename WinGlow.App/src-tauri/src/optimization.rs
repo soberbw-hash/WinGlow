@@ -247,7 +247,7 @@ fn undo_core_single(token: &str) -> Result<()> {
     if dir.join("undone").exists() || dir.join("rolled-back").exists() {
         return Ok(());
     }
-    let before = transaction::read_journal(&dir)?.before;
+    let before = crate::shell_overlay::undo_entries(transaction::read_journal(&dir)?)?;
     transaction::execute(
         &mut WindowsRegistry,
         &font_engine::new_backup_dir()?,

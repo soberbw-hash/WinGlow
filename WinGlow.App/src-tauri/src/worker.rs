@@ -292,6 +292,20 @@ fn worker(nonce: &str) -> Result<()> {
 }
 
 fn dispatch(operation: Operation) -> Result<ActionResult> {
+    let updates_overlays = match &operation {
+        Operation::Toggle { id, .. } => crate::shell_engine::is_overlay_tweak(id),
+        Operation::RestoreCategory { category } => {
+            matches!(category.as_str(), "details" | "all-last" | "pending")
+        }
+        Operation::OptimizeCore { .. }
+        | Operation::UndoOptimization { .. }
+        | Operation::RollbackUpgrade { .. }
+        | Operation::RestoreNormal => true,
+        _ => false,
+    };
+    let _overlay_guard = updates_overlays
+        .then(|| lock_named("Global\\SoberShellIconOverlaysV1"))
+        .transpose()?;
     match operation {
         Operation::OptionalTool { id, verb } => crate::optional_tools::perform(&id, &verb),
         Operation::Toggle { id, enabled } => crate::shell_engine::toggle(&id, enabled),
