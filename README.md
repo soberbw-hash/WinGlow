@@ -1,18 +1,49 @@
-# WinGlow
+<p align="center"><img src="WinGlow.App/src/assets/app-icon.png" width="76" alt="WinGlow"></p>
 
-**让 Windows 更好看，也更好用。**
+<h1 align="center">WinGlow</h1>
 
-WinGlow 把字体、右键菜单、任务栏、窗口背景和开始菜单集中在一个简洁的界面里。点击“一键优化”应用核心方案；动态壁纸是可选组件，核心优化完成后会询问是否下载约 218 MB 的引擎，也可以稍后在“基础美化”中安装。修改前自动备份，支持撤销、一键还原和分类还原。点关闭按钮隐藏到托盘，桌面效果继续运行。
+<p align="center">换字体、精简右键菜单、调整任务栏和窗口外观。可以只改一处，也能撤销。</p>
+
+<p align="center"><a href="https://github.com/soberbw-hash/WinGlow/releases/latest">下载安装版</a>　·　<a href="docs/development.md">备份与还原</a>　·　<a href="https://github.com/soberbw-hash/WinGlow/releases">更新记录</a></p>
+
+## 想先改哪里？
+
+| 想要的效果 | 怎么做 |
+| --- | --- |
+| 文字看着更舒服 | 在「字体」里先对比更换前后，再应用 |
+| 右键菜单短一点 | 在「右键菜单」里隐藏不用的项，或选择「一键精简」 |
+| 任务栏、窗口、开始菜单换个样子 | 打开「基础美化」逐项调。任务栏美化需要 Windows 11，窗口材质需要 Windows 11 22H2 或更高版本 |
+| 用自己的视频做壁纸 | 在「基础美化」安装可选引擎（约 218 MB），再导入视频或动图 |
+| 一次调整整个桌面 | 用「一键优化」。字体、菜单等先应用，动态壁纸可以稍后再装 |
+
+**改完不喜欢怎么办？** WinGlow 会先备份，备份失败就不修改。想退一步，撤销最近修改；只想改回某一类，选分类还原。「一键还原」把字体恢复为 Windows 默认，并依照最早可用的菜单备份还原，不等于恢复整台电脑。
+
+改字体前先保存工作。资源管理器刷新时，桌面和任务栏可能短暂消失，文件夹窗口也可能关闭。点窗口右上角的叉只是隐藏到托盘；要完全退出，右键托盘图标。
 
 ## 下载
 
-[**下载最新版安装包 · v1.1.21（Windows x64）**](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Setup.exe)
+[**下载此版本安装包 · v1.1.21（Windows x64）**](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Setup.exe)
 
 [安装包 SHA-256](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/SHA256SUMS.txt) · [更新说明与校验文件](https://github.com/soberbw-hash/WinGlow/releases/latest)
 
 推荐使用安装版，方便创建快捷方式和后续更新。支持 Windows 10 / 11 x64，应用需要 WebView2；任务栏美化需要 Windows 11，窗口材质需要 Windows 11 22H2 或更高版本。各项功能会根据系统支持情况开放。
 
 重做版本从 **1.0.0** 开始。旧系列首次迁移请手动安装新版；数据目录和恢复兼容标识继续保留，不删除旧备份。之后通过软件自动更新。
+
+## 看看实际界面
+
+下图是正常窗口比例的浏览器预览，不代表已在 Windows 上应用这些设置。
+
+**一键优化入口**
+
+![WinGlow 首页与左侧字体、右键菜单、美化和还原入口](docs/readme/home.jpg)
+
+**按需要调整桌面外观**
+
+![基础美化页面，任务栏、窗口背景、开始菜单和动态壁纸分开控制](docs/readme/appearance.jpg)
+
+<details>
+<summary>每项功能具体会改什么</summary>
 
 ## 功能
 
@@ -29,6 +60,13 @@ WinGlow 把字体、右键菜单、任务栏、窗口背景和开始菜单集中
 - **自动更新**：启动检查，后台下载并验证签名，准备好后提示。点击安装并重新打开；也可以从“设置与还原”手动检查。
 
 字体单独应用和还原可能需要刷新资源管理器，桌面与任务栏会短暂消失，文件夹窗口可能关闭。完整一键优化集中完成设置后再统一刷新；菜单切换、一键精简和菜单还原不主动重启桌面。刷新前暂停自有组件，桌面稳定后恢复已启用效果。部分应用需重新打开或注销才能使用新字体。
+
+窗口背景使用 Windows 11 22H2 起的官方材质接口，可选云母与亚克力；影响支持窗口露出的系统背景和标题栏，不透明应用可能看不到变化，已有材质及应用自绘界面保留原样。开始菜单采用跟随浅色/深色主题的亚克力与局部鸿蒙字样，可调整背景浓度和圆角，默认 20% 与 10，不改变布局，不接管任务栏。已有自定义参数继续保留；修改参数同样先自动备份，关闭或还原恢复原设置。
+
+</details>
+
+<details>
+<summary>版本记录与验证范围</summary>
 
 ## v1.1.21 更新
 
@@ -83,6 +121,11 @@ WinGlow 把字体、右键菜单、任务栏、窗口背景和开始菜单集中
 
 备份可从“设置与还原”打开。撤销恢复最近一次修改前的状态；一键还原按默认字体与最早可用菜单备份恢复，不能重置工具从未备份过的第三方设置。系统扫描修复可能需要联网和重启。
 
+</details>
+
+<details>
+<summary>从源码启动与打包</summary>
+
 ## 开发与发布
 
 主应用为 `WinGlow.App`，使用 Rust / Tauri 2、React 和 TypeScript。根目录 C# 工程是历史实现，不用于新版打包。
@@ -95,6 +138,8 @@ npm run tauri dev
 
 签名打包使用 `scripts/Build-ModernPackages.ps1`，更新密钥不进入仓库。[发布流程](docs/release.md)记录构建、签名和验证要求。
 
+</details>
+
 ## 文档与许可
 
 - [产品发展方向](docs/product-direction.md)
@@ -104,5 +149,3 @@ npm run tauri dev
 - [官方图标原文件](docs/branding/README.md)
 
 应用源码采用 MIT。字体、Breeze、TranslucentTB、Windhawk、Lively、ContextMenuManager 字典各自遵循原有许可与声明，详情见 `licenses` 和字体资源目录；应用许可不替代第三方资源授权。
-
-窗口背景使用 Windows 11 22H2 起的官方材质接口，可选云母与亚克力；影响支持窗口露出的系统背景和标题栏，不透明应用可能看不到变化，已有材质及应用自绘界面保留原样。开始菜单采用跟随浅色/深色主题的亚克力与局部鸿蒙字样，可调整背景浓度和圆角，默认 20% 与 10，不改变布局，不接管任务栏。已有自定义参数继续保留；修改参数同样先自动备份，关闭或还原恢复原设置。

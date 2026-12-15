@@ -1,6 +1,10 @@
-# WinGlow主线
+# WinGlow · 桌面应用
 
-本目录是 Rust + Tauri 2 + React 的 3.1.1 主线。使用说明见仓库 [README](../README.md)，维护约定见 [development.md](../docs/development.md)。
+当前桌面版在这里开发和构建，使用 Rust、Tauri 2 和 React。实际版本以 [package.json](package.json) 为准，根目录的旧 C# 工程不用于新版打包。
+
+使用说明见仓库 [README](../README.md)，维护约定见 [development.md](../docs/development.md)。
+
+在本目录下先安装依赖，再按需启动开发环境、测试或打包。
 
 ```powershell
 npm ci
