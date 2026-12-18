@@ -8,12 +8,12 @@ namespace WinGlow
 {
     public sealed class UpdateService
     {
-        private const string LatestReleaseApi = "https://api.github.com/repos/soberbw-hash/WinGlow/releases/latest";
-        private const string VersionManifestRaw = "https://raw.githubusercontent.com/soberbw-hash/WinGlow/main/version.json";
-        private const string VersionManifestCdn = "https://cdn.jsdelivr.net/gh/soberbw-hash/WinGlow@main/version.json";
+        private const string LatestReleaseApi = "https://api.github.com/repos/soberbw/WinGlow/releases/latest";
+        private const string VersionManifestRaw = "https://raw.githubusercontent.com/soberbw/WinGlow/main/version.json";
+        private const string VersionManifestCdn = "https://cdn.jsdelivr.net/gh/soberbw/WinGlow@main/version.json";
 
-        public const string RepositoryPage = "https://github.com/soberbw-hash/WinGlow";
-        public const string LatestReleasePage = "https://github.com/soberbw-hash/WinGlow/releases/latest";
+        public const string RepositoryPage = "https://github.com/soberbw/WinGlow";
+        public const string LatestReleasePage = "https://github.com/soberbw/WinGlow/releases/latest";
 
         public UpdateCheckResult CheckForUpdates(Version currentVersion)
         {

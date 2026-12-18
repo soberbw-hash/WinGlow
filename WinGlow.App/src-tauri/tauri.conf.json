@@ -86,7 +86,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDExQkY0MjQ1M0VENDZCNzQKUldSMGE5UStSVUsvRVNMaVUwUmV5N1k3MDhZWldvODZkUVZIL3pDblMvU0ZKeTBkYWE0cndJWDIK",
       "endpoints": [
-        "https://github.com/soberbw-hash/WinGlow/releases/latest/download/latest.json"
+        "https://github.com/soberbw/WinGlow/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

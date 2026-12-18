@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "tag": "v1.0.0",
   "name": "WinGlow 1.0.0",
-  "releaseUrl": "https://github.com/soberbw-hash/WinGlow/releases/tag/v1.0.0",
-  "downloadUrl": "https://github.com/soberbw-hash/WinGlow/releases/download/v1.0.0/WinGlow-1.0.0-Setup.exe",
+  "releaseUrl": "https://github.com/soberbw/WinGlow/releases/tag/v1.0.0",
+  "downloadUrl": "https://github.com/soberbw/WinGlow/releases/download/v1.0.0/WinGlow-1.0.0-Setup.exe",
   "publishedAt": "2026-10-03T20:14:54.1196423Z",
   "notes": "重做版本：字体优化、可恢复美化与签名自动更新。旧系列首次迁移请手动安装。"
 }

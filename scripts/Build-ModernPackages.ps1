@@ -39,7 +39,7 @@ try {
         pub_date = [DateTime]::UtcNow.ToString('o')
         platforms = @{'windows-x86_64' = @{
             signature = $signature.Trim()
-            url = "https://github.com/soberbw-hash/WinGlow/releases/download/v$version/WinGlow-$version-Setup.exe"
+            url = "https://github.com/soberbw/WinGlow/releases/download/v$version/WinGlow-$version-Setup.exe"
         }}
     }
     [IO.File]::WriteAllText((Join-Path $outRoot 'latest.json'), ($manifest | ConvertTo-Json -Depth 5), [Text.UTF8Encoding]::new($false))

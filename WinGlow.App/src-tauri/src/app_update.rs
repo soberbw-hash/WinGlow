@@ -41,7 +41,7 @@ fn allowed_download(url: &str, version: &str) -> bool {
     semver::Version::parse(version).is_ok()
         && url
             == format!(
-                "https://github.com/soberbw-hash/WinGlow/releases/download/v{version}/WinGlow-{version}-Setup.exe"
+                "https://github.com/soberbw/WinGlow/releases/download/v{version}/WinGlow-{version}-Setup.exe"
             )
 }
 pub fn check(app: tauri::AppHandle) -> View {
@@ -167,18 +167,18 @@ mod tests {
     #[test]
     fn update_download_is_pinned_to_repository_version_and_installer() {
         assert!(allowed_download(
-            "https://github.com/soberbw-hash/WinGlow/releases/download/v1.0.1/WinGlow-1.0.1-Setup.exe",
+            "https://github.com/soberbw/WinGlow/releases/download/v1.0.1/WinGlow-1.0.1-Setup.exe",
             "1.0.1"
         ));
         for url in [
-            "http://github.com/soberbw-hash/WinGlow/releases/download/v1.0.1/WinGlow-1.0.1-Setup.exe",
+            "http://github.com/soberbw/WinGlow/releases/download/v1.0.1/WinGlow-1.0.1-Setup.exe",
             "https://github.com/other/WinGlow/releases/download/v1.0.1/WinGlow-1.0.1-Setup.exe",
-            "https://github.com/soberbw-hash/WinGlow/releases/download/v1.0.0/WinGlow-1.0.0-Setup.exe",
+            "https://github.com/soberbw/WinGlow/releases/download/v1.0.0/WinGlow-1.0.0-Setup.exe",
         ] {
             assert!(!allowed_download(url, "1.0.1"));
         }
         assert!(!allowed_download(
-            "https://github.com/soberbw-hash/WinGlow/releases/download/vbad/WinGlow-bad-Setup.exe",
+            "https://github.com/soberbw/WinGlow/releases/download/vbad/WinGlow-bad-Setup.exe",
             "bad"
         ));
     }

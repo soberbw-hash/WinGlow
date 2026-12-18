@@ -188,8 +188,8 @@ async fn optimize_menu() -> Result<ActionResult, String> {
 
 fn homepage_url(kind: &str) -> anyhow::Result<&'static str> {
     match kind {
-        "author" => Ok("https://github.com/soberbw-hash"),
-        "project" => Ok("https://github.com/soberbw-hash/WinGlow"),
+        "author" => Ok("https://github.com/soberbw"),
+        "project" => Ok("https://github.com/soberbw/WinGlow"),
         _ => anyhow::bail!("未知主页入口。"),
     }
 }
@@ -208,11 +208,11 @@ mod homepage_tests {
     fn homepage_links_are_fixed_and_unknown_targets_are_rejected() {
         assert_eq!(
             super::homepage_url("author").unwrap(),
-            "https://github.com/soberbw-hash"
+            "https://github.com/soberbw"
         );
         assert_eq!(
             super::homepage_url("project").unwrap(),
-            "https://github.com/soberbw-hash/WinGlow"
+            "https://github.com/soberbw/WinGlow"
         );
         assert!(super::homepage_url("https://example.com").is_err());
     }

@@ -24,7 +24,7 @@ function Get-GitHubToken {
     $tempQueryPath = Join-Path ([System.IO.Path]::GetTempPath()) ('winglow-credential-' + [guid]::NewGuid().ToString('N') + '.txt')
 
     try {
-        Set-Content -LiteralPath $tempQueryPath -Encoding ASCII -NoNewline -Value "protocol=https`r`nhost=github.com`r`npath=soberbw-hash/WinGlow.git`r`n`r`n"
+        Set-Content -LiteralPath $tempQueryPath -Encoding ASCII -NoNewline -Value "protocol=https`r`nhost=github.com`r`npath=soberbw/WinGlow.git`r`n`r`n"
         $creds = & cmd /c ("git credential fill < `"" + $tempQueryPath + "`"")
         $passwordLine = $creds | Select-String '^password=' | Select-Object -First 1
         if (-not $passwordLine) {
@@ -67,7 +67,7 @@ function Remove-ExistingAsset {
     $assets = @($Release.assets)
     foreach ($asset in $assets) {
         if ($asset -and $asset.name -eq $AssetName) {
-            Invoke-RestMethod -Method Delete -Uri ("https://api.github.com/repos/soberbw-hash/WinGlow/releases/assets/" + $asset.id) -Headers $Headers | Out-Null
+            Invoke-RestMethod -Method Delete -Uri ("https://api.github.com/repos/soberbw/WinGlow/releases/assets/" + $asset.id) -Headers $Headers | Out-Null
         }
     }
 }
@@ -90,14 +90,14 @@ $body = @{
 }
 
 try {
-    $release = Invoke-GitHubJson -Method Post -Uri 'https://api.github.com/repos/soberbw-hash/WinGlow/releases' -Headers $headers -Body $body
+    $release = Invoke-GitHubJson -Method Post -Uri 'https://api.github.com/repos/soberbw/WinGlow/releases' -Headers $headers -Body $body
 }
 catch {
     $response = $_.Exception.Response
     if ($response -and $response.StatusCode.Value__ -eq 422) {
-        $release = Invoke-RestMethod -Method Get -Uri ("https://api.github.com/repos/soberbw-hash/WinGlow/releases/tags/" + $tag) -Headers $headers
+        $release = Invoke-RestMethod -Method Get -Uri ("https://api.github.com/repos/soberbw/WinGlow/releases/tags/" + $tag) -Headers $headers
         if (-not $release.draft) { throw "Release $tag is already public." }
-        $release = Invoke-GitHubJson -Method Patch -Uri ("https://api.github.com/repos/soberbw-hash/WinGlow/releases/" + $release.id) -Headers $headers -Body @{
+        $release = Invoke-GitHubJson -Method Patch -Uri ("https://api.github.com/repos/soberbw/WinGlow/releases/" + $release.id) -Headers $headers -Body @{
             name = $ReleaseName
             body = $ReleaseNotes
             draft = $true
@@ -114,7 +114,7 @@ foreach ($assetPath in ($AssetPaths | Where-Object { $_ })) {
     $assetName = Split-Path -Leaf $resolvedPath
     Remove-ExistingAsset -Release $release -AssetName $assetName -Headers $headers
 
-    $uploadUrl = "https://uploads.github.com/repos/soberbw-hash/WinGlow/releases/$($release.id)/assets?name=$([uri]::EscapeDataString($assetName))"
+    $uploadUrl = "https://uploads.github.com/repos/soberbw/WinGlow/releases/$($release.id)/assets?name=$([uri]::EscapeDataString($assetName))"
     $auth = 'header = "Authorization: Bearer ' + $token + '"'
     $uploaded = $auth | & curl.exe --config - --silent --show-error --fail --http1.1 -X POST `
         -H "Accept: application/vnd.github+json" `
@@ -130,7 +130,7 @@ foreach ($assetPath in ($AssetPaths | Where-Object { $_ })) {
     }
 }
 
-$release = Invoke-GitHubJson -Method Patch -Uri ("https://api.github.com/repos/soberbw-hash/WinGlow/releases/" + $release.id) -Headers $headers -Body @{
+$release = Invoke-GitHubJson -Method Patch -Uri ("https://api.github.com/repos/soberbw/WinGlow/releases/" + $release.id) -Headers $headers -Body @{
     draft = $false
     make_latest = 'true'
 }

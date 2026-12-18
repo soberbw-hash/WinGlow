@@ -4,7 +4,7 @@
 
 **只想把右键菜单缩短，不必换掉整套桌面。** 可以分别调字体、菜单、任务栏、窗口和壁纸，也可以一次应用推荐组合。修改前先备份，备份失败就停止。
 
-**[下载 Windows x64 版](https://github.com/soberbw-hash/WinGlow/releases/latest)** · [v1.1.21 更新说明](docs/release-1.1.21.md) · [备份与还原](docs/development.md) · [字体许可](字体授权说明.md)
+**[下载 Windows x64 版](https://github.com/soberbw/WinGlow/releases/latest)** · [v1.1.21 更新说明](docs/release-1.1.21.md) · [备份与还原](docs/development.md) · [字体许可](字体授权说明.md)
 
 ![WinGlow 首页：一键优化与字体、右键菜单、基础美化、还原入口](docs/readme/home.jpg)
 
@@ -16,7 +16,7 @@
 - **Windows 11**：可使用任务栏美化。窗口材质需要 **Windows 11 22H2 或更高版本**，具体开关随设备支持情况开放。
 - **从旧系列迁移**：新版从 1.0.0 重新编号，第一次手动安装。原有备份不要删除；后续在「设置与还原」检查更新。
 
-[固定版本下载 · v1.1.21](https://github.com/soberbw-hash/WinGlow/releases/tag/v1.1.21) · [安装版](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Setup.exe) · [便携版](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Portable.zip) · [校验值](https://github.com/soberbw-hash/WinGlow/releases/download/v1.1.21/SHA256SUMS.txt)
+[固定版本下载 · v1.1.21](https://github.com/soberbw/WinGlow/releases/tag/v1.1.21) · [安装版](https://github.com/soberbw/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Setup.exe) · [便携版](https://github.com/soberbw/WinGlow/releases/download/v1.1.21/WinGlow-1.1.21-Portable.zip) · [校验值](https://github.com/soberbw/WinGlow/releases/download/v1.1.21/SHA256SUMS.txt)
 
 ## 第一次用，先改一处
 
@@ -64,7 +64,7 @@
 
 - **点叉以后怎么还在运行？** 叉号只隐藏窗口。单击托盘图标可重新打开，右键选择退出才完全关闭。
 - **图标出现黑块？** v1.1.21 修复了部分与隐藏箭头相关的问题。旧版本可先核对版本，在新版重新应用开关并刷新桌面。
-- **更新怎么安装？** 启动后检查，下载并验证签名，准备好后提示安装并重新打开。历史记录见 [Releases](https://github.com/soberbw-hash/WinGlow/releases)。
+- **更新怎么安装？** 启动后检查，下载并验证签名，准备好后提示安装并重新打开。历史记录见 [Releases](https://github.com/soberbw/WinGlow/releases)。
 
 <details>
 <summary>开发与验证：从哪个目录开始？</summary>
