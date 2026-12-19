@@ -148,6 +148,16 @@ fn confirmed_third_party(name: &str, source: &str) -> bool {
         "imagetopdf",
         "pic2pdf",
         "wps",
+        "wps office",
+        "kwpsshellext",
+        "批量压缩",
+        "更多 wps office",
+        "jianying",
+        "剪映",
+        "capcut",
+        "导入剪映专业版",
+        "copilot",
+        "询问 copilot",
         "adobe",
         "foxit",
         "previous versions",
@@ -458,6 +468,11 @@ mod tests {
             "使用微信输入法隔空传送",
             "隔空投送",
             "AirDrop",
+            "JianyingProContext Menu",
+            "导入剪映专业版",
+            "批量压缩",
+            "更多 WPS Office 工具",
+            "询问 Copilot",
         ] {
             assert!(confirmed_third_party(label, ""), "{label}");
         }
