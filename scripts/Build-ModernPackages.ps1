@@ -1,4 +1,4 @@
-param([switch]$SkipChecks, [string]$SigningKeyPath, [string]$OutputDirectory)
+﻿param([switch]$SkipChecks, [string]$SigningKeyPath, [string]$OutputDirectory)
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $appRoot = Join-Path $repoRoot 'WinGlow.App'
